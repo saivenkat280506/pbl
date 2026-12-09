@@ -22,6 +22,8 @@ BLEND_PATH = os.path.abspath("VoltVision_v2_WORKING.blend")
 def get_scene():
     return bpy.context.scene
 
+SCENE = get_scene()
+
 # ---------------------------------------------------------------------------
 # Collections Setup
 # ---------------------------------------------------------------------------
