@@ -46,8 +46,26 @@ pbl/
 
 ## Requirements
 
-- Blender (for `.blend` scene editing and rendering)
-- Python 3 (for render automation scripts)
+- Blender, run headless (`blender --background`). The scripts set the render engine to `"BLENDER_EEVEE"`, an enum value that exists in Blender 4.1 and earlier and in 5.0 and later (4.2-4.4 name it `BLENDER_EEVEE_NEXT`). Use 5.x or 4.1 or earlier; the exact version was not recorded.
+- `ffmpeg` on `PATH` (frame sequences are encoded to MP4 with libx264).
+- System Python 3 with `Pillow` and `numpy` for `create_volt_vision_video.py` (`pip install Pillow numpy`). Blender's bundled Python does not need them.
+
+## How to run
+
+Run from the repository root; output paths such as `renders/` are relative to it.
+
+1. Build the scene (writes `VoltVision_v2_WORKING.blend`):
+   `blender --background --python build_volt_vision_v2.py`
+2. Optional scene upgrades, applied to the built or backup `.blend`: `beautify_scene.py`, `upgrade_hardware_units.py`, `replace_control_units.py`, `enable_power_flow_animation.py`.
+3. Render stills for all scenarios and both cameras:
+   `blender --background VoltVision_v2_WORKING.blend --python render_all_scenarios.py`
+   or `... --python render_presentation_views.py -- all` (`-- test` for a quick check).
+4. Render the animation frames and encode the MP4 (resumes by skipping existing frames):
+   `blender --background VoltVision_v2_WORKING.blend --python render_volt_vision_animation.py -- 1hr`
+5. Assemble the presentation video from the stills (system Python, not Blender):
+   `python3 create_volt_vision_video.py`
+
+`upgrade_main_render_hardware.py` reads `PBL_PROJECT_ROOT` and `main_render/blender_steps/_common.py` reads `PBL_MAIN_RENDER_ROOT`; both default to the script's own location. See `RENDER_RESUME.md` for resuming interrupted renders.
 
 ## License
 
