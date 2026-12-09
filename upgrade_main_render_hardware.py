@@ -13,8 +13,11 @@ import bmesh
 from mathutils import Vector
 
 
-BLEND_PATH = "/Users/saivenkat/Projects/pbl/VoltVision_v1_ORIGINAL_BACKUP.blend"
-PROJECT_ROOT = "/Users/saivenkat/Projects/pbl"
+# Override with PBL_PROJECT_ROOT if the scripts are run from a copy.
+PROJECT_ROOT = os.environ.get(
+    "PBL_PROJECT_ROOT", os.path.dirname(os.path.abspath(__file__))
+)
+BLEND_PATH = os.path.join(PROJECT_ROOT, "VoltVision_v1_ORIGINAL_BACKUP.blend")
 PREVIEW_DIR = os.path.join(PROJECT_ROOT, "renders", "hardware_upgrade")
 os.makedirs(PREVIEW_DIR, exist_ok=True)
 

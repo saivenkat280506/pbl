@@ -29,7 +29,7 @@
 
 ## Resume when ready
 
-From the project root (`/Users/saivenkat/Projects/pbl`):
+From the project root (the repository root):
 
 ```bash
 # Optional: re-apply pulse materials if the blend was edited

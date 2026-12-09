@@ -2,10 +2,15 @@
 import bpy
 import bmesh
 import math
+import os
 import random
 from mathutils import Vector
 
-ROOT = "/Users/saivenkat/Projects/pbl/main_render"
+# Override with PBL_MAIN_RENDER_ROOT if the scripts are run from a copy.
+ROOT = os.environ.get(
+    "PBL_MAIN_RENDER_ROOT",
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+)
 BLEND = ROOT + "/solar_management.blend"
 COLL = "CAMPUS_BUILD"
 
